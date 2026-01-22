@@ -1,0 +1,241 @@
+/* Reset & Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #121212; /* Dark background */
+  color: #e0e0e0; /* Light text */
+  line-height: 1.6;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+.navbar {
+  background-color: #1e1e1e; /* Dark navbar */
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5); /* Stronger shadow for dark mode */
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffffff; /* White logo */
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #b0b0b0; /* Muted text */
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: #64b5f6; /* Lighter blue for hover */
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Cards Grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+/* Card Component */
+.card {
+  background: #1e1e1e; /* Dark card background */
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3); /* Darker shadow */
+  transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid #333; /* Subtle border */
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 12px rgba(0,0,0,0.5);
+  border-color: #444;
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+  color: #ffffff; /* White title */
+}
+
+.card p {
+  color: #b0b0b0; /* Muted description */
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.card button {
+  background-color: #1976d2; /* Darker blue */
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+  width: 100%;
+}
+
+.card button:hover {
+  background-color: #1565c0;
+}
+
+/* Admin Panel */
+.admin-panel h2, .student-view h2 {
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+  border-bottom: 2px solid #333;
+  padding-bottom: 0.5rem;
+}
+
+.card-form {
+  background: #1e1e1e;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  border: 1px solid #333;
+}
+
+.card-form input, .card-form textarea {
+  padding: 0.8rem;
+  border: 1px solid #444;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: #2d2d2d; /* Dark input background */
+  color: #e0e0e0; /* Light input text */
+}
+
+.card-form input:focus, .card-form textarea:focus {
+  outline: none;
+  border-color: #64b5f6;
+}
+
+.card-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.form-buttons button {
+  flex: 1;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  background-color: #2e7d32; /* Darker green */
+  color: white;
+}
+
+.form-buttons button:hover {
+  background-color: #1b5e20;
+}
+
+.form-buttons button.cancel-btn {
+  background-color: #616161; /* Dark grey */
+}
+
+.form-buttons button.cancel-btn:hover {
+  background-color: #424242;
+}
+
+/* Admin Card List Items */
+.admin-card-item {
+  background: #1e1e1e;
+  border-radius: 8px;
+  padding: 1rem;
+  border: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-card-item h4 {
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.admin-card-item p {
+  color: #b0b0b0;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.admin-actions button {
+  flex: 1;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  background-color: #f57c00; /* Darker orange */
+  color: white;
+}
+
+.admin-actions button.delete-btn {
+  background-color: #d32f2f; /* Darker red */
+}
+
+.admin-actions button:hover {
+  opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
